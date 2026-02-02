@@ -1,0 +1,5 @@
+﻿use pc;
+
+-- За всеки модел компютри да се изведат цените на различните конфигурации от този модел.
+-- Ако няма конфигурации за даден модел, да се изведе NULL. Резултатът да има две колони: model и price.select pc1.model, pc1.price from PC pc1 left join PC pc2 on pc1.model = pc2.modelwhere pc1.speed <> pc2.speed and pc1.ram <> pc2.ram and pc1.hd <> pc2.hdorder by pc1.model-- Напишете заявка, която извежда производител, модел и тип на продукт за тези производители, за които съответният продукт не се продава (няма го в таблиците PC, Laptop или Printer).
+select maker, product.model, product.type from PRODUCTleft join PC on product.model = pc.modelleft join laptop on product.model = laptop.modelleft join printer on product.model = printer.modelwhere pc.model is NULL or laptop.model is NULL or printer.model is NULL

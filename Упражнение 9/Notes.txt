@@ -1,0 +1,45 @@
+Типове данни в MySQL
+
+	Данните могат да вирират от следните типове:
+	- int / integer - цяло число до 32ва бита 
+	- varchar(n) - низ с дължина до N елемента 
+	- char(n) - низ с фиксирана дължина 
+	- float/real
+	- decimal(n,d) - дробно число с n цифри и до точност след точката до d елемента 
+	- date, time, birthdate
+	
+Създаване на таблица
+
+	Пример за създаване на таблица 
+	
+	create table MovieStar (
+		name varchar(20)
+		address varchar(255)
+		gender char(1)
+		birthdate date
+	);
+	
+Изтриване на таблица 
+
+	Ако искаме да изтрием горе създадената таблица може да напишем 
+	drop table MovieStar 
+	
+Добавяне/Изтриване на колона 
+
+	добавяне на нова колона в нашата таблица:
+	Alter table MovieStar
+	add phone char(16)
+	
+	премахване на колона в нашата тавлица 
+	alter table MovieStar
+	drop column phone 
+	
+Подаване на стойности по подразбиране 
+
+	Можем да подадем и стойности по подразбиране 
+	
+	create table newTable (
+		gender char(1) DEFAULT '?'
+	);
+
+	

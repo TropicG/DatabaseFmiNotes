@@ -1,0 +1,59 @@
+CASE 
+
+	Използва се по същия начин както се използва ? в C++/C
+	
+	Операторът CASE има две форми:
+	1. Прост CASE оператор 
+	2. Оператор CASE за търсене 
+	
+Пример за прост CASE оператор
+
+	select name, case gender when 'M' then 'Male' when 'F' then 'Female' end as gender from MovieStar
+	
+	По начина който го разбирам, в случая когато видим данна от тип М ние просто в резултата ще пишем Male 
+	
+Оператор Case за търсене 
+
+	Ще използваме първо case за да дефинираме един вид нова колона в нашия резултат 
+	
+	select model, price, case 
+								when price < 900 then 'Low'
+								when price > 1100 then 'High'
+								else 'Avrage'
+								end as price_rank
+	from laptop;
+	Резултата ще е нова таблица, в която ще дефинира за всеки модел лаптопи в коя категория 
+	
+	
+	select case 
+				when price < 900 then 'Low'
+				when price > 1100 then 'High'
+				else 'Avarage'
+				end as price_rank, count(*)
+	from laptop 
+	group by case 
+				when price < 900 then 'Low'
+				when price > 1100 then 'High'
+				else 'Avarage'
+				end;
+	Първо ти дефинира колоната price_ranks, след това проверява колко броя елементи имаш за всеки rank 
+	След това ти групира броя към всеки ранк колко лаптопи имаш 
+	
+Още по-ефективна заявка 
+
+	Виж следната задача, за всяка битка да се изведе:
+	- името и
+	- датата 
+	- броят на потъналите кораби
+	- броят на повредените кораби
+	- броят на корабите без промяна 
+	
+	select battle, date, sum(case when result = 'sunk' then 1 else 0 end) as num_sunk,
+						sum(case when result = 'damaged' then 1 else 0 end) as num_damaged,
+						sum(case when result = 'ok' then 1 else 0) as num_ok
+	from outcomes
+	join battles on battle = name
+	group by battle, date;
+	
+	За всяка едан битка и нейната дата, ще ти намерия първо броя на потъналите, после броя на повредените, после броя на тези който нищо им няма 
+	
